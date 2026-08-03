@@ -104,6 +104,18 @@ snippet broo
 	  return;
 	end if;
 
+snippet csro
+	if SPortal.Get_CDB_Parameter( 'read_only_mode' ) != 0
+	then
+	  return;
+	end if;
+
+snippet csnro
+	if SPortal.Get_CDB_Parameter( 'read_only_mode' ) = 0
+	then
+	  $0
+	end if;
+
 snippet cro
 	if CDB_Part.IsTableReadonlyDeploy( '${1:table}' )
 	then

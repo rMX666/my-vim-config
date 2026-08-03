@@ -327,20 +327,6 @@ endif
 	map <F7> :tabnext<CR>
 	map <F8> :tabnew<CR>
 
-	" Enable/disable smart/auto indent
-	function! g:ToggleAi()
-		if &smartindent == 1
-			:set nosmartindent
-			:set noautoindent
-			echo "Disabled smart indent"
-		else
-			:set smartindent
-			:set autoindent
-			echo "Enabled smart indent"
-		endif
-	endfunction
-	map <F9> :call g:ToggleAi()<CR>
-
 	" Toggle indent width
 	let s:currWidth = ""
 	let s:tabWidths = [ "2", "4", "4t", "8t" ]
@@ -455,6 +441,38 @@ endif
 	map <C-j> <C-w><Down>
 	map <C-l> <C-w><Right>
 	map <C-h> <C-w><Left>
+
+	" Highlight non-ascii characters {{{
+
+		let g:is_non_ascii_highlighted = 1
+
+		function! DoHightlightNonAsciiWithCheck()
+			silent! syntax clear NonAscii
+			if g:is_non_ascii_highlighted == 2
+				echom "Setting non-ascii highlight on for > 255"
+				syntax match NonAscii "[^\x00-\xFF]" containedin=ALL contained
+				highlight NonAscii guifg=Red gui=underline ctermfg=2 cterm=underline
+			elseif g:is_non_ascii_highlighted == 1
+				echom "Setting non-ascii highlight on for > 127"
+				syntax match NonAscii "[^\x00-\x7F]" containedin=ALL contained
+				highlight NonAscii guifg=Red gui=underline ctermfg=2 cterm=underline
+			else
+				echom "Setting non-ascii highlight off"
+			endif
+		endfunction
+
+		function! ToggleHightlightNonAscii()
+			let g:is_non_ascii_highlighted = (g:is_non_ascii_highlighted + 1) % 3
+			call DoHightlightNonAsciiWithCheck()
+		endfunction
+
+		nnoremap <F9> :call ToggleHightlightNonAscii()<CR>
+
+		augroup HighlightNonAscii
+			autocmd BufReadPost * :silent call DoHightlightNonAsciiWithCheck()
+		augroup end
+
+	" }}}
 
 " }}}
 
