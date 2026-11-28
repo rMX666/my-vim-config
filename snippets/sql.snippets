@@ -32,8 +32,17 @@ snippet dropt_user
 	    -- ---------------------------------------------------------------------------
 	    --
 	
+	    -- 5. Fill rollback table
 	    execute immediate
-	      '${0}';
+	      'insert into ' || c_TableName || '
+	         ( UserID, Parameter, Value )
+	         select ${0}
+	         ';
+	    DBMS_Output.Put_Line( 'Inserted ' || c_TableName || ': ' || SQL%RowCount );
+	
+	    -- 6. ???
+	    execute immediate
+	      '';
 	
 	    commit;
 	  end if;

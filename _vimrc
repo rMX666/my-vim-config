@@ -45,6 +45,10 @@ endif
 		Plugin 'mattn/emmet-vim'
 		" A tree explorer plugin
 		Plugin 'scrooloose/nerdtree'
+		" Another tree file exproler (looks like it's capable of file modification operations)
+		" lambdalisue/vim-fern
+		" File renamer
+		Plugin 'qpkorr/vim-renamer'
 		" Syntax checker
 		Plugin 'scrooloose/syntastic'
 		" Matchit
@@ -673,6 +677,12 @@ endif
 
 	" }}}
 
+	" Renamer {{{
+		nmap <C-BS> <Plug>RenamerStart
+		let g:RenamerSupportColonWToRename = 1
+	" }}}
+
+
 	" Emmet.vim (Zencoding) {{{
 
 		let g:user_emmet_leader_key = '<C-z>'
@@ -772,6 +782,10 @@ endif
 		let g:syntastic_check_on_wq = 0
 		let g:syntastic_mode_map = { "mode": "passive" }
 
+	" }}}
+
+	" CSV {{{
+		let g:csv_default_delim = ','
 	" }}}
 
 " }}}
