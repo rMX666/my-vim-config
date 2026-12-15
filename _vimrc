@@ -755,7 +755,10 @@ endif
 
 	" SnipMate {{{
 
-		let g:snipMate = { 'snippet_version' : 1 }
+		" Don't overwrite the dict: snipMate stores its own keys
+		" (get_snippets, get_scopes, ...) there at startup
+		let g:snipMate = get(g:, 'snipMate', {})
+		let g:snipMate.snippet_version = 1
 
 	" }}}
 
