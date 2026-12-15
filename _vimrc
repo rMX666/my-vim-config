@@ -217,8 +217,19 @@ endif
 
 	" Syntax highlight {{{
 
-		" Highlight pas files with delphi syntax
-		let g:pascal_delphi = 1
+		" Pascal {{{
+
+			" Highlight pas files with delphi syntax
+			let g:pascal_delphi = 1
+
+		" }}}
+
+		" PL/SQL {{{
+
+			let g:sql_type_default = 'plsql'
+			let plsql_legacy_sql_keywords = 1
+
+		" }}}
 
 	" }}}
 
@@ -482,6 +493,7 @@ endif
 
 
 " Functions {{{
+
 	function! g:ReplaceYYY(regexp, start, amount)
 		" Escape the delimiter if needed or use a safer one (we'll use '#')
 		let l:cmd = "%s#\\v" . a:regexp . "#\\=printf('%d%s%3d', submatch(1), submatch(2), " .
@@ -516,6 +528,7 @@ endif
 		" Replace the buffer with updated lines
 		call setline(1, l:updated_lines)
 	endfunction
+
 " }}}
 
 " Commands {{{
@@ -665,6 +678,16 @@ endif
 
 " Plugins {{{
 
+	" Airline {{{
+
+		if has("gui_running") && has("gui_win32")
+			let g:airline_powerline_fonts = 1
+		else
+			let g:airline_symbols_ascii = 1
+		endif
+
+	" }}}
+
 	" NerdTree {{{
 
 		nmap <BS> :NERDTreeToggle<CR>
@@ -678,8 +701,10 @@ endif
 	" }}}
 
 	" Renamer {{{
+
 		nmap <C-BS> <Plug>RenamerStart
 		let g:RenamerSupportColonWToRename = 1
+
 	" }}}
 
 
@@ -729,36 +754,18 @@ endif
 	" }}}
 
 	" SnipMate {{{
+
 		let g:snipMate = { 'snippet_version' : 1 }
+
 	" }}}
 
 	" EasyAlign {{{
+
 		" Start interactive EasyAlign in visual mode (e.g. vipga)
 		xmap ga <Plug>(EasyAlign)
 
 		" Start interactive EasyAlign for a motion/text object (e.g. gaip)
 		nmap ga <Plug>(EasyAlign)
-	" }}}
-
-" }}}
-
-" Status line {{{
-
-	set laststatus=2 "always show status
-
-	" Airline {{{
-
-		if !exists('g:airline_symbols')
-			let g:airline_symbols = {}
-		endif
-
-		if has("gui_running") && has("gui_win32")
-			let g:airline_powerline_fonts = 1
-		else
-			let g:airline_symbols_ascii = 1
-		endif
-
-		let g:airline#extensions#keymap#enabled = 0
 
 	" }}}
 
@@ -771,14 +778,9 @@ endif
 	" }}}
 
 	" CSV {{{
+
 		let g:csv_default_delim = ','
+
 	" }}}
-
-" }}}
-
-" PL/SQL {{{
-
-	let g:sql_type_default = 'plsql'
-	let plsql_legacy_sql_keywords = 1
 
 " }}}
