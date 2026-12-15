@@ -108,7 +108,7 @@ endif
 " Interface {{{
 
 	" Enable DirectX on Windows
-	if has('win32')
+	if has("win32")
 		set renderoptions=type:directx
 	endif
 	" Enable syntax highlight
@@ -136,7 +136,7 @@ endif
 	" Don't wrap lines
 	set nowrap
 	" Codepage sequence and file formats for nix in win is diffedent
-	if has('unix')
+	if has("unix")
 		" First use nix file format (CR)
 		set fileformats=unix,dos
 	else
@@ -145,7 +145,7 @@ endif
 	endif
 	" Editor encoding - UTF-8
 	set encoding=utf-8
-	if has("gui")
+	if has("gui_running")
 		" Set messages to english
 		language messages en
 		" Reset menu
@@ -192,7 +192,7 @@ endif
 
 	" GUI options {{{
 
-		if has('gui')
+		if has("gui_running")
 			" Place window in the top left corner
 			winpos 0 0
 			" Disable toolbar
@@ -203,10 +203,10 @@ endif
 			set guioptions+=c
 			" Disable menu by default
 			set guioptions-=m
-			if has('win32') || has('win64')
-				set guifont=Consolas\ for\ Powerline:h11:cRUSSIAN::
+			if has("win32") || has("win64")
+				set guifont=Consolas\ 7NF:h11:cRUSSIAN::
 				" Maximize goes automatically on windows (with plugin 'maximize')
-			elseif has('unix')
+			elseif has("unix")
 				set guifont=Droid\ Sans\ Mono\ 11
 				" Maximization
 				set lines=999 columns=999
@@ -240,7 +240,7 @@ endif
 	" Persistent Undo
 	" Keep undo history across sessions, by storing in file.
 	" Only works all the time.
-	if has('persistent_undo')
+	if has("persistent_undo")
 		set undodir=~/.vim/backups
 		set undofile
 	endif
@@ -286,11 +286,11 @@ endif
 
 	" Function to get my vim rc or default if not found
 	function! s:getVimrc()
-		let vimrc_home = ''
-		if has('win32')
-			let vimrc_home = expand('~/.vim/_vimrc')
-		elseif has('unix')
-			let vimrc_home = expand('~/.vimrc')
+		let vimrc_home = ""
+		if has("win32")
+			let vimrc_home = expand("~/.vim/_vimrc")
+		elseif has("unix")
+			let vimrc_home = expand("~/.vimrc")
 		endif
 
 		if filereadable(vimrc_home)
@@ -303,7 +303,7 @@ endif
 	" If current buffer is new and empty - open vimrc in it,
 	" else open in new tab
 	function! g:OpenVimrc()
-		if bufname('%') == '' && line('$') == 1 && getline(1) == ''
+		if bufname("%") == "" && line("$") == 1 && getline(1) == ""
 			execute ":edit " . s:getVimrc()
 		else
 			execute ":tabnew " . s:getVimrc()
@@ -707,7 +707,7 @@ endif
 		let g:solarized_termcolors=16
 		let g:solarized_visibility="low"
 		let g:solarized_hitrail=1
-		if has("gui")
+		if has("gui_running")
 			let g:solarized_menu=1
 		else
 			let g:solarized_termtrans=1
@@ -752,24 +752,10 @@ endif
 			let g:airline_symbols = {}
 		endif
 
-		if has('gui') && &guifont =~ "^Consolas for Powerline.*$"
-			let g:airline_left_sep = ''
-			let g:airline_left_alt_sep = ''
-			let g:airline_right_sep = ''
-			let g:airline_right_alt_sep = ''
-			let g:airline_symbols.branch = ''
-			let g:airline_symbols.readonly = ''
-			let g:airline_symbols.linenr = ''
-			let g:airline_detect_iminsert=1
+		if has("gui_running") && has("gui_win32")
+			let g:airline_powerline_fonts = 1
 		else
-			let g:airline_left_sep = '>'
-			let g:airline_left_alt_sep = '>'
-			let g:airline_right_sep = '<'
-			let g:airline_right_alt_sep = '<'
-			let g:airline_symbols.branch = '$'
-			let g:airline_symbols.readonly = '*'
-			let g:airline_symbols.linenr = '#'
-			let g:airline_detect_iminsert=1
+			let g:airline_symbols_ascii = 1
 		endif
 
 		let g:airline#extensions#keymap#enabled = 0
