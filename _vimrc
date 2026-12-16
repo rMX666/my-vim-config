@@ -45,8 +45,6 @@ endif
 		Plugin 'mattn/emmet-vim'
 		" A tree explorer plugin
 		Plugin 'scrooloose/nerdtree'
-		" Another tree file exproler (looks like it's capable of file modification operations)
-		" lambdalisue/vim-fern
 		" File renamer
 		Plugin 'qpkorr/vim-renamer'
 		" Syntax checker
