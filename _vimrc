@@ -71,6 +71,10 @@ endif
 		" Cool git browser
 		Plugin 'tpope/vim-fugitive'
 
+		" Special text-objects
+		Plugin 'kana/vim-textobj-user'
+		Plugin 'glts/vim-textobj-comment'
+
 		" Replace with case save
 		Plugin 'tpope/vim-abolish'
 
